@@ -23,7 +23,7 @@ body{margin:0;font:17px/1.6 Inter,system-ui,sans-serif;color:var(--ink);backgrou
 h1,h2,h3{font-family:Figtree,system-ui,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
 h2{font-size:clamp(28px,4vw,38px);font-weight:800}h3{font-size:20px}p{margin:0}a{color:var(--teal)}
 header{background:var(--deep);color:#fff;padding:14px 0}header .w{display:flex;justify-content:space-between;align-items:center;gap:16px}
-header a{color:#fff;text-decoration:none;font:800 22px Figtree,sans-serif}header a+a{font:600 16px Inter,sans-serif;padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+header a{color:#fff;text-decoration:none;font:800 22px Figtree,sans-serif}header nav{display:flex;flex-wrap:wrap;gap:0 22px}header nav a{font:600 16px Inter,sans-serif;padding:11px 0}header nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .hero{background:var(--deep);color:#fff}.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding-block:40px 64px}
 h1{font-size:clamp(38px,6vw,60px);font-weight:800;letter-spacing:-1px}
 .hero p{font-size:19px;color:#d6ebe8;max-width:520px;margin-top:18px}
@@ -44,12 +44,12 @@ section.s{padding:72px 0}.pale{background:var(--pale)}
 ol{padding-left:22px;margin:20px 0 0}ol li{margin:10px 0;padding-left:4px}
 details{border-bottom:1px solid #c9dad7}summary{cursor:pointer;font-weight:600;padding:18px 0;min-height:48px}details p,details ol{margin:0 0 18px;color:var(--soft)}
 footer{background:var(--deep);color:#d6ebe8;padding:28px 0;font-size:15px}footer a{color:inherit}
-@media(max-width:800px){.hero .w,.two{grid-template-columns:minmax(0,1fr);gap:36px}.hero .w{padding-block:24px 48px}.feat{grid-template-columns:minmax(0,1fr);gap:22px}.shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}section.s{padding:52px 0}}
+@media(max-width:800px){header .w{flex-wrap:wrap;gap:0 16px}.hero .w,.two{grid-template-columns:minmax(0,1fr);gap:36px}.hero .w{padding-block:24px 48px}.feat{grid-template-columns:minmax(0,1fr);gap:22px}.shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}section.s{padding:52px 0}}
 @media(prefers-reduced-motion:reduce){.turn{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><div class="w"><a href="./">ASW Apps</a><a href="#install">How to install</a></div></header>
+<header><div class="w"><a href="./">ASW Apps</a><nav><a href="#price">Price</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a></nav></div></header>
 <section class="hero"><div class="w">
   <div><h1>Fewer ads on your whole phone</h1>
   <p>ASW Shield blocks many ads and trackers in your Android apps and browser. Turn it on once and it keeps working on Wi-Fi and mobile data.</p>
@@ -95,15 +95,20 @@ footer{background:var(--deep);color:#d6ebe8;padding:28px 0;font-size:15px}footer
     <a class="btn" href="https://github.com/mininathmhaske-svg/asw-shield-updates/releases/latest/download/ASW-Shield.apk">Download free for 8 days</a></div>
 </div></section>
 
-<section class="s"><div class="w"><h2 style="margin-bottom:16px">Questions</h2>
+<section class="s" id="faq"><div class="w"><h2 style="margin-bottom:16px">FAQ</h2>
+  <details open><summary>Is it really free for 8 days?</summary><p>Yes. Everything is unlocked for 8 days. You don’t give a card number or pay anything for the trial.</p></details>
+  <details><summary>What happens after 8 days?</summary><p>Blocking stops and your internet works as normal. To continue, request a licence in the app: ₹365 for 365 days, for one phone.</p></details>
+  <details><summary>Can I get a refund?</summary><p>No. The licence fee is not refunded after payment. Please check the app on your phone during the free trial first.</p></details>
   <details><summary>Why are YouTube, Facebook and Instagram ads not blocked?</summary><p>Those ads come from the same servers as the videos and posts. Blocking them would stop the app too.</p></details>
   <details><summary>Will my bank and UPI apps work?</summary><p>Most apps work as usual. If one does not, open “App not working?” in ASW Shield, or tell it to leave that app alone. Check your own apps during the free trial.</p></details>
   <details><summary>Why does Android ask for a VPN connection?</summary><p>ASW Shield uses it only inside your phone to check website names. Your internet traffic is not sent to a VPN server. Android runs one VPN at a time, so another VPN has to be off.</p></details>
-  <details><summary>What data does the app use?</summary><p>The names that your apps look up stay in the phone’s memory and are lost when the app closes. Only daily counts are saved, for 7 days. Allowed names go to the DNS server that you choose. Blocklists and the version number are downloaded from GitHub. When you request a licence, your name, mobile number and Phone ID reach us in your message.</p></details>
-  <details><summary>I am changing my phone. What happens to my licence?</summary><p>A key works on one phone only. Send us the new Phone ID from the Licence page of the app.</p></details>
+  <details><summary>Can I use one licence on two phones?</summary><p>No. Each key works on one phone. If you change your phone, send us the new Phone ID from the Licence page of the app.</p></details>
+  <details><summary>I forgot the parent PIN. What can I do?</summary><p>Keep the WhatsApp message with your licence key, remove the app and install it again. Then paste your key again.</p></details>
+  <details><summary>Does it work on iPhone?</summary><p>No. It is only for Android 8 or later.</p></details>
   <details><summary>How do I get updates and help?</summary><p>The app tells you when a new version is ready. For help, open More, then Help, and tap “Ask on WhatsApp”.</p></details>
+  <details><summary>What do you know about me?</summary><p>We don’t receive the sites you open. When you request a licence, your name, mobile number and Phone ID reach us in your message. Read the full <a href="privacy.html">privacy policy</a>.</p></details>
 </div></section>
-<footer><div class="w">© 2026 ASW Apps · <a href="./">Home</a> · ₹365 for 365 days, no refund after payment</div></footer>
+<footer><div class="w">© 2026 ASW Apps · <a href="./">Home</a> · <a href="#faq">FAQ</a> · <a href="privacy.html">Privacy policy</a> · ₹365 for 365 days, no refund after payment</div></footer>
 <script>document.getElementById("flip").onclick=e=>{const b=e.currentTarget;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")}</script>
 </body>
 </html>
