@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.asw.yadi",
+      "sha256_cert_fingerprints": [
+        "58:70:EB:59:B1:0A:D7:4C:45:FB:FB:55:0C:39:E1:E8:B2:E4:73:F3:3B:FA:19:5E:3F:77:39:75:FB:8F:4D:3B"
+      ]
+    }
+  }
+]
