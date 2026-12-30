@@ -3,8 +3,17 @@
 <title>Yadi shopping list</title>
 <meta name="claude:search" content="A shopping list app for an Indian vegetarian home, with ready lists for kirana, dairy, grains, vegetables, fruit, general store, medical, flowers, pooja, sweets, bakery, school, utensils, clothes, hardware, farm, festivals and hotel. Tick items, set quantities, edit names in English, Marathi and Hindi, then send the list on WhatsApp in the language you choose. Red and turmeric yellow, like a market stall. Also a grocery checklist, yadi, or bazaar list.">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="google" content="notranslate"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Yadi"><meta name="theme-color" content="#a80f35">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;600&display=swap">
+
 <style>
+@font-face{font-family:'Mukta';font-weight:400;font-display:swap;src:url(fonts/mukta-400.woff2) format('woff2')}
+@font-face{font-family:'Mukta';font-weight:600;font-display:swap;src:url(fonts/mukta-600.woff2) format('woff2')}
+@font-face{font-family:'Baloo 2';font-weight:600;font-display:swap;src:url(fonts/baloo-600.woff2) format('woff2')}
+@font-face{font-family:'Baloo 2';font-weight:700;font-display:swap;src:url(fonts/baloo-700.woff2) format('woff2')}
+@font-face{font-family:'Mukta';font-weight:400;font-display:swap;src:url(fonts/mukta-dev-400.woff2) format('woff2');unicode-range:U+0, U+D, U+20, U+A0, U+900-977, U+979-97F, U+1CD0-1CF4, U+200C-200D, U+2044, U+20A8, U+20B9, U+25CC, U+A8FB}
+@font-face{font-family:'Mukta';font-weight:600;font-display:swap;src:url(fonts/mukta-dev-600.woff2) format('woff2');unicode-range:U+0, U+D, U+20, U+A0, U+900-977, U+979-97F, U+1CD0-1CF4, U+200C-200D, U+2044, U+20A8, U+20B9, U+25CC, U+A8FB}
+@font-face{font-family:'Baloo 2';font-weight:600;font-display:swap;src:url(fonts/baloo-dev-600.woff2) format('woff2');unicode-range:U+0, U+D, U+20, U+A0, U+900-977, U+979-97F, U+1CD0-1CF4, U+200C-200D, U+2044, U+20A8, U+20B9, U+25CC, U+A8FB}
+@font-face{font-family:'Baloo 2';font-weight:700;font-display:swap;src:url(fonts/baloo-dev-700.woff2) format('woff2');unicode-range:U+0, U+D, U+20, U+A0, U+900-977, U+979-97F, U+1CD0-1CF4, U+200C-200D, U+2044, U+20A8, U+20B9, U+25CC, U+A8FB}
+
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b0a10);--ink:light-dark(#2a0d15,#fdeef0);--mut:light-dark(#7a5560,#cfa5af);--line:light-dark(#f0dce1,#45222c);--red:#a80f35;--sun:#ffc526;--soft:light-dark(#fff3cc,#4a3408);--link:light-dark(#a80f35,#ff9db2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -327,7 +336,7 @@ m.addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaY)<=Math.abs(e.delt
 let x0=null,s0=0,moved=false;m.addEventListener('pointerdown',e=>{moved=false;if(e.pointerType==='mouse'&&e.button===0){x0=e.clientX;s0=m.scrollLeft}});addEventListener('pointermove',e=>{if(x0===null)return;if(Math.abs(e.clientX-x0)>6)moved=true;if(moved)m.scrollLeft=s0-(e.clientX-x0)});addEventListener('pointerup',()=>x0=null);addEventListener('pointercancel',()=>x0=null);m.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
 m.addEventListener('keydown',e=>{if(!/^Arrow(Left|Right)$/.test(e.key)||!e.target.dataset.c)return;const l=[...m.children],n=l[l.findIndex(b=>b===e.target)+(e.key==='ArrowRight'?1:-1)];if(!n)return;e.preventDefault();n.click();m.querySelector('[aria-selected=true]').focus()})}
 let wait=false;
-const VER='20';
+const VER='21';
 const subEN=(el,key)=>{const cur=t(key),en=T[key]?T[key][0]:'';el.innerHTML=(lang!==0&&en&&en!==cur)?esc(cur)+'<small class="sub">'+esc(en)+'</small>':esc(cur)};
 function draw(){syncCats();GC=new Map();if(document.activeElement?.closest?.('.sp')&&document.activeElement.tagName==='INPUT'){wait=true;return}wait=false;
 document.documentElement.lang=['en','mr','hi'][lang];document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;if(e.classList.contains('b')&&lang!==0&&T[k]&&T[k][0]&&T[k][0]!==t(k)){e.innerHTML=esc(t(k))+'<small class="sub">'+esc(T[k][0])+'</small>'}else{e.textContent=t(k)}});$('q').placeholder=t('find');$('q').setAttribute('aria-label',t('find'));subEN($('addB'),'add');$('allB').title=t('alll');$('allB').setAttribute('aria-label',t('alll'));for(const[i,k]of[['tL','pv'],['tR','nx']]){$(i).title=t(k);$(i).setAttribute('aria-label',t(k))}subEN($('clrB'),'clear');subEN($('shB'),'send');
@@ -438,8 +447,8 @@ $('iA').onclick=()=>takeList(false);$('iR').onclick=()=>takeList(true);
 const hash=()=>{if(location.hash.startsWith('#l=')){const h=location.hash;history.replaceState(null,'',location.pathname+location.search);readLink(h)}};addEventListener('hashchange',hash);setTimeout(hash,0);
 navigator.storage?.persist?.().catch(()=>{});
 $('bkS').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('bkT').value],{type:'application/json'}));a.download='yadi-backup-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};$('bkO').onclick=()=>$('bkF').click();$('bkF').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f){$('bkT').value=await f.text();$('bkL').click()}};
-$('mBk').onclick=()=>{$('bk').hidden=false;$('bkT').value=JSON.stringify({yadi:1,items:ov})};$('bkC').onclick=()=>copy($('bkT').value,$('bkT'));
-$('bkL').onclick=()=>{if(readLink($('bkT').value))return;let o;try{o=JSON.parse($('bkT').value);if(o.yadi!==1||typeof o.items!=='object')throw 0}catch{return toast(t('bad'))}const was=ov,n={};for(const[k,v]of Object.entries(o.items))if(/^[a-z0-9-]{1,80}$/.test(k)&&v&&typeof v==='object')n[k]=clean(v);const swap=x=>{for(const k of new Set([...Object.keys(ov),...Object.keys(x)])){if(!(k in x)&&!DEF.has(k))x={...x,[k]:{...ov[k],del:true}};dirty.add(k)}ov=x;keep();flush();draw()};swap(n);$('menu').close();toast(t('ok'),()=>swap(was))};
+$('mBk').onclick=()=>{$('bk').hidden=false;$('bkT').value=JSON.stringify({yadi:1,items:ov,saved:SAVED(),sent:SENT()})};$('bkC').onclick=()=>copy($('bkT').value,$('bkT'));
+$('bkL').onclick=()=>{if(readLink($('bkT').value))return;let o;try{o=JSON.parse($('bkT').value);if(o.yadi!==1||typeof o.items!=='object')throw 0}catch{return toast(t('bad'))}const was=ov,wasS=SAVED(),wasE=SENT(),n={};for(const[k,v]of Object.entries(o.items))if(/^[a-z0-9-]{1,80}$/.test(k)&&v&&typeof v==='object')n[k]=clean(v);const swap=x=>{for(const k of new Set([...Object.keys(ov),...Object.keys(x)])){if(!(k in x)&&!DEF.has(k))x={...x,[k]:{...ov[k],del:true}};dirty.add(k)}ov=x;keep();flush();draw()};if(Array.isArray(o.saved))setSaved(o.saved);if(Array.isArray(o.sent))setSent(o.sent);swap(n);$('menu').close();toast(t('ok'),()=>{setSaved(wasS);setSent(wasE);swap(was)})};
 /* ---- Drafts, Occasions, Sent history ---- */
 const SENT=()=>LS.get('sent',[]),setSent=a=>LS.set('sent',a),SAVED=()=>LS.get('saved',[]),setSaved=a=>LS.set('saved',a);
 const oslug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
