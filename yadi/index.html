@@ -17,7 +17,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b0a10);--ink:light-dark(#2a0d15,#fdeef0);--mut:light-dark(#7a5560,#cfa5af);--line:light-dark(#f0dce1,#45222c);--red:#a80f35;--sun:#ffc526;--soft:light-dark(#fff3cc,#4a3408);--link:light-dark(#a80f35,#ff9db2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}main,dialog>*{zoom:var(--z,1)}.en0 .sub,.en0 .ot{display:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}main,dialog>*{zoom:var(--z,1)}:root.en0 .sub,:root.en0 .ot{display:none}
 h1,h2,h3{font-family:"Baloo 2",Mukta,"Nirmala UI",sans-serif;margin:0;line-height:1.15}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
@@ -365,7 +365,7 @@ m.addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaY)<=Math.abs(e.delt
 let x0=null,s0=0,moved=false;m.addEventListener('pointerdown',e=>{moved=false;if(e.pointerType==='mouse'&&e.button===0){x0=e.clientX;s0=m.scrollLeft}});addEventListener('pointermove',e=>{if(x0===null)return;if(Math.abs(e.clientX-x0)>6)moved=true;if(moved)m.scrollLeft=s0-(e.clientX-x0)});addEventListener('pointerup',()=>x0=null);addEventListener('pointercancel',()=>x0=null);m.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
 m.addEventListener('keydown',e=>{if(!/^Arrow(Left|Right)$/.test(e.key)||!e.target.dataset.c)return;const l=[...m.children],n=l[l.findIndex(b=>b===e.target)+(e.key==='ArrowRight'?1:-1)];if(!n)return;e.preventDefault();n.click();m.querySelector('[aria-selected=true]').focus()})}
 let wait=false;
-const VER='29';
+const VER='30';
 const subEN=(el,key)=>{const cur=t(key),en=T[key]?T[key][0]:'';el.innerHTML=(lang!==0&&en&&en!==cur)?esc(cur)+'<small class="sub">'+esc(en)+'</small>':esc(cur)};
 function draw(){syncCats();nav();GC=new Map();if(document.activeElement?.closest?.('.sp')&&document.activeElement.tagName==='INPUT'){wait=true;return}wait=false;
 document.documentElement.lang=['en','mr','hi'][lang];document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;if((e.classList.contains('b')||e.classList.contains('tx'))&&lang!==0&&T[k]&&T[k][0]&&T[k][0]!==t(k)){e.innerHTML=esc(t(k))+'<small class="sub">'+esc(T[k][0])+'</small>'}else{e.textContent=t(k)}});$('q').placeholder=t('find');$('q').setAttribute('aria-label',t('find'));subEN($('addB'),'add');$('allB').title=t('alll');$('allB').setAttribute('aria-label',t('alll'));for(const[i,k]of[['tL','pv'],['tR','nx']]){$(i).title=t(k);$(i).setAttribute('aria-label',t(k))}subEN($('clrB'),'clear');subEN($('shB'),'send');subEN($('svB'),'ksave');
@@ -376,7 +376,7 @@ const q=$('q').value.trim().toLowerCase();let h='';$('xW').hidden=!!q||tab!=='ex
 if(q){const hit=new Set(find(q).map(a=>a[1].id));for(const c of CATS){const l=inCat(c.id).map((x,i)=>[x,i+1]).filter(([x])=>hit.has(x.id));if(l.length)h+=chead(c)+l.map(([x,i])=>row(x,i)).join('')}h=h||none('e3','e4','🔍','add','add');$('ttl').textContent=t('find')}
 else if(tab==='mine'){for(const c of CATS){const l=inCat(c.id).filter(x=>x.on);if(l.length)h+=chead(c)+l.map((x,i)=>row(x,i+1,true)).join('')}h=h||none('e1','e2','🛒','eopen','all');$('ttl').textContent=t('mine')}
 else if(tab==='freq'){const g=freqGroups();for(const k in g)if(g[k].length)h+=`<h3 class="fh"><span>${t('g'+k)}</span>${g[k].some(x=>!x.on||x.got)?`<button class="b" data-all="${k}">${t('ta')}</button>`:''}</h3>`+g[k].map((x,i)=>row(x,i+1)).join('');h=h||none('fe','fh','🔁','eopen','all');$('ttl').textContent=t('fq')}
-else if(tab==='all'){h=`<div class="gg">${grid(n)}</div><div class="hb"><button class="b" data-do="new">+ ${t('mvm')}</button><button class="b" data-do="edl">${t('ed1')}</button></div>`;$('ttl').textContent=t('alll')}
+else if(tab==='all'){h=`<div class="gg">${grid(n)}</div><div class="hb"><button class="b" data-do="new">+ ${t('mvm')}${lang&&T.mvm[0]!==t('mvm')?`<small class="sub">${esc(T.mvm[0])}</small>`:''}</button><button class="b" data-do="edl">${t('ed1')}${lang&&T.ed1[0]!==t('ed1')?`<small class="sub">${esc(T.ed1[0])}</small>`:''}</button></div>`;$('ttl').textContent=t('alll')}
 else if(tab==='saved'){h=savedPage();$('ttl').textContent=t('nsaved')}
 else if(em){const c=cat(tab);h=editList(c);$('ttl').textContent=c.n[lang]}
 else{const c=cat(tab);let s=null;const own=c.own||c.id==='extra';if(c.own&&!inCat(c.id).length)h+=none('emp','emh','🧺','add','add');inCat(c.id).forEach((x,i)=>{if(!own&&x.s!==s){s=x.s;const g=c.s[s];h+=g?(g.n?`<h3>${esc(g.n[lang])}</h3>`:''):`<h3>${t('own')}</h3>`}h+=row(x,i+1)});$('ttl').textContent=c.n[lang]}
